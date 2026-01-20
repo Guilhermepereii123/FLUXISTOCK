@@ -27,110 +27,77 @@
             overflow-x: hidden; 
         }
 
+        /* ESTILOS DE TELA */
         .field-group { display: flex; flex-direction: column; margin-bottom: 20px; width: 100%; }
-
-        label { 
-            display: block; font-weight: 800; margin-bottom: 8px; font-size: 0.75rem; 
-            color: var(--accent); text-transform: uppercase; letter-spacing: 1px;
-        }
-
-        input, select, textarea { 
-            width: 100%; padding: 15px; border: 2px solid var(--border-color); border-radius: 12px; 
-            font-size: 1rem; background: #020617; color: white; outline: none; transition: 0.3s;
-        }
+        label { display: block; font-weight: 800; margin-bottom: 8px; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; text-align: left;}
+        input, select, textarea { width: 100%; padding: 15px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 1rem; background: #020617; color: white; outline: none; }
         
-        input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
-
-        #tela-login { 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            min-height: 100vh; padding: 20px;
-            background: radial-gradient(circle at center, #083344 0%, #020617 100%);
-        }
-
-        .login-logo { width: 200px; margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--accent-glow)); }
-
-        .login-card { 
-            background: var(--card-bg); padding: 35px; border-radius: 24px; 
-            width: 100%; max-width: 380px; border: 1px solid var(--border-color);
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-        }
+        #tela-login { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; background: radial-gradient(circle at center, #083344 0%, #020617 100%); }
+        .login-logo { width: 180px; margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--accent-glow)); }
+        .login-card { background: var(--card-bg); padding: 35px; border-radius: 24px; width: 100%; max-width: 380px; border: 1px solid var(--border-color); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
 
         #sistema { display: none; }
-        
-        .nav-header { 
-            display: flex; justify-content: space-between; align-items: center; 
-            background: var(--card-bg); padding: 15px 20px; border-bottom: 2px solid var(--accent);
-        }
-        
-        .header-logo-img { height: 45px; margin-right: 10px; }
-        
-        .nav-tabs { 
-            display: flex; background: var(--card-bg); padding: 10px; gap: 8px;
-            border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100;
-        }
-        
-        .tab { 
-            flex: 1; text-align: center; padding: 12px; cursor: pointer; 
-            font-weight: 700; color: #64748b; border-radius: 10px; font-size: 0.7rem; text-transform: uppercase;
-        }
+        .nav-header { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); padding: 15px 20px; border-bottom: 2px solid var(--accent); }
+        .header-logo-img { height: 40px; margin-right: 10px; }
+        .nav-tabs { display: flex; background: var(--card-bg); padding: 10px; gap: 8px; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; overflow-x: auto;}
+        .tab { flex: 1; text-align: center; padding: 12px; cursor: pointer; font-weight: 700; color: #64748b; border-radius: 10px; font-size: 0.7rem; text-transform: uppercase; white-space: nowrap;}
         .tab.active { background: var(--accent); color: var(--primary); }
 
         .container { max-width: 500px; margin: 25px auto; padding: 0 15px 100px 15px; }
-        
-        .card { 
-            background: var(--card-bg); padding: 25px; border-radius: 20px; 
-            margin-bottom: 25px; border: 1px solid var(--border-color);
-        }
+        .card { background: var(--card-bg); padding: 25px; border-radius: 20px; margin-bottom: 25px; border: 1px solid var(--border-color); }
 
-        .btn { 
-            width: 100%; padding: 16px; border: none; border-radius: 14px; 
-            font-weight: 900; cursor: pointer; text-transform: uppercase; 
-            letter-spacing: 1px; transition: 0.3s; margin-top: 10px;
-        }
+        .btn { width: 100%; padding: 16px; border: none; border-radius: 14px; font-weight: 900; cursor: pointer; text-transform: uppercase; transition: 0.3s; margin-top: 10px; }
         .btn-add { background: var(--accent); color: var(--primary); }
         .btn-info { background: var(--info); color: white; }
         .btn-submit { background: var(--success); color: white; }
+        .btn-reprint { background: #334155; color: white; font-size: 0.75rem; padding: 10px; }
 
-        .pedido-card { 
-            background: var(--card-bg); border-radius: 20px; padding: 20px; margin-bottom: 15px; 
-            border: 1px solid var(--border-color); border-left: 6px solid var(--warning);
-            position: relative;
-        }
-        
-        /* Cores de Status na lateral */
+        .pedido-card { background: var(--card-bg); border-radius: 20px; padding: 20px; margin-bottom: 15px; border: 1px solid var(--border-color); border-left: 6px solid var(--warning); position: relative; }
         .status-separando { border-left-color: var(--info) !important; }
         .status-concluido { border-left-color: var(--success) !important; }
-
-        .badge-status {
-            position: absolute; top: 15px; right: 20px; font-size: 0.6rem;
-            padding: 4px 10px; border-radius: 20px; font-weight: 900; text-transform: uppercase;
-        }
-
+        .badge-status { position: absolute; top: 15px; right: 20px; font-size: 0.6rem; padding: 4px 10px; border-radius: 20px; font-weight: 900; text-transform: uppercase; }
         .item-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
 
-        .hist-detalhes { background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px; margin-top: 10px; }
-
+        /* CSS DE IMPRESSÃO - CORREÇÃO DO BUG */
         @media print {
-            body * { visibility: hidden; }
-            #ticket-print, #ticket-print * { visibility: visible; }
-            #ticket-print { display: block !important; position: absolute; left: 0; top: 0; width: 100%; color: black; }
+            body { background: white !important; color: black !important; }
+            #sistema, #tela-login, .nav-tabs, .btn, .badge-status { display: none !important; }
+            #ticket-print { 
+                display: block !important; 
+                width: 100% !important; 
+                position: absolute; 
+                top: 0; left: 0; 
+                margin: 0; padding: 10px; 
+                color: black !important;
+            }
+            .print-item { border-bottom: 1px solid #ccc !important; padding: 5px 0; display: flex; justify-content: space-between; }
         }
+
+        #ticket-print { display: none; }
     </style>
 </head>
 <body>
 
-    <div id="ticket-print" style="display:none; padding: 20px;">
-        <h2 style="text-align:center;">FLUXISTOCK</h2>
-        <div id="p-info"></div><hr>
-        <div id="p-itens"></div><hr>
-        <div id="p-obs"></div>
+    <div id="ticket-print">
+        <div style="text-align:center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 10px;">
+            <h2 style="margin:0;">FLUXISTOCK</h2>
+            <p style="font-size: 12px;">Comprovante de Requisição</p>
+        </div>
+        <div id="p-info" style="font-size: 14px; margin-bottom: 10px; line-height: 1.2;"></div>
+        <div style="border-bottom: 1px solid #000; margin-bottom: 5px; font-weight: bold;">ITENS:</div>
+        <div id="p-itens" style="font-size: 14px;"></div>
+        <div id="p-obs" style="margin-top: 10px; font-style: italic; font-size: 12px; border-top: 1px dashed #ccc; padding-top: 5px;"></div>
+        <div style="text-align:center; margin-top: 20px; font-size: 10px;">
+            <p>------------------------------------------</p>
+            <p>Assinatura Responsável</p>
+        </div>
     </div>
 
     <div id="tela-login">
         <img src="stock (1).png" class="login-logo">
         <div class="login-card">
-            <div class="field-group"><label>Usuário</label><input type="text" id="user" placeholder="Seu login"></div>
-            <div class="field-group"><label>Senha</label><input type="password" id="pass" placeholder="••••"></div>
+            <div class="field-group"><label>Usuário</label><input type="text" id="user"></div>
+            <div class="field-group"><label>Senha</label><input type="password" id="pass"></div>
             <button class="btn btn-add" onclick="login()">ENTRAR</button>
         </div>
     </div>
@@ -139,9 +106,9 @@
         <nav class="nav-header">
             <div style="display:flex; align-items:center;">
                 <img src="stock (1).png" class="header-logo-img">
-                <span style="font-weight: 900; font-size: 1.2rem;">FLUXI<span style="color:var(--accent)">STOCK</span></span>
+                <span style="font-weight: 900;">FLUXISTOCK</span>
             </div>
-            <button onclick="location.reload()" style="background:none; border:1px solid var(--danger); color:var(--danger); padding:6px 12px; border-radius:8px; cursor:pointer; font-size: 0.7rem;">SAIR</button>
+            <button onclick="location.reload()" style="background:none; border:1px solid var(--danger); color:var(--danger); padding:5px 10px; border-radius:8px;">SAIR</button>
         </nav>
         
         <div class="nav-tabs" id="menu-tabs"></div>
@@ -149,18 +116,18 @@
         <div class="container">
             <div id="view-solicitante" style="display:none;">
                 <div class="card">
-                    <h3 style="margin-bottom:20px; color:var(--accent);">REQUISIÇÃO</h3>
-                    <div class="field-group"><label>Item</label><input type="text" id="produto"></div>
-                    <div style="display:flex; gap:15px;">
+                    <h3 style="color:var(--accent); margin-bottom:15px;">NOVO PEDIDO</h3>
+                    <div class="field-group"><label>Produto</label><input type="text" id="produto"></div>
+                    <div style="display:flex; gap:10px;">
                         <div style="flex:2;" class="field-group"><label>Qtd</label><input type="number" id="qtd" value="1"></div>
-                        <div style="flex:1;" class="field-group"><label>Unid</label><select id="unidade"><option>UND</option><option>KG</option><option>L</option></select></div>
+                        <div style="flex:1;" class="field-group"><label>Unid</label><select id="unidade"><option>UND</option><option>KG</option><option>L</option><option>CX</option></select></div>
                     </div>
                     <button class="btn btn-add" onclick="addItem()">+ ADICIONAR</button>
                 </div>
                 <div id="preview-lista" style="display:none;">
                     <div class="card">
                         <div id="lista-corpo"></div>
-                        <textarea id="obs-pedido" style="margin-top:15px;" placeholder="Obs..."></textarea>
+                        <textarea id="obs-pedido" style="margin-top:10px; padding:10px; background:#020617; color:white; border:1px solid var(--border-color); width:100%; border-radius:8px;" placeholder="Observações..."></textarea>
                         <button class="btn btn-submit" onclick="finalizarPedido()">ENVIAR PEDIDO</button>
                     </div>
                 </div>
@@ -171,7 +138,7 @@
 
             <div id="view-admin" style="display:none;">
                 <div class="card">
-                    <h3 style="color:var(--accent);">NOVO USUÁRIO</h3>
+                    <h3>USUÁRIOS</h3>
                     <div class="field-group"><label>Login</label><input type="text" id="new-user"></div>
                     <div class="field-group"><label>Senha</label><input type="password" id="new-pass"></div>
                     <div class="field-group"><label>Setor</label><input type="text" id="new-setor"></div>
@@ -196,7 +163,7 @@
                 document.getElementById('tela-login').style.display = 'none';
                 document.getElementById('sistema').style.display = 'block';
                 renderMenu();
-            } else { alert("Erro!"); }
+            } else { alert("Acesso inválido."); }
         }
 
         function renderMenu() {
@@ -216,7 +183,7 @@
             if(view === 'gestao') renderEstoque();
             if(view === 'historico') renderHistorico();
             if(view === 'admin') renderUsuarios();
-            const tabId = view === 'gestao' ? 'tab-estoque' : view === 'solicitante' ? 'tab-pedir' : view === 'historico' ? 'tab-hist' : 'tab-admin';
+            const tabId = view === 'gestao' ? 'tab-estoque' : (view === 'solicitante' ? 'tab-pedir' : (view === 'historico' ? 'tab-hist' : 'tab-admin'));
             if(document.getElementById(tabId)) document.getElementById(tabId).classList.add('active');
         }
 
@@ -240,35 +207,46 @@
             localStorage.setItem('db_pedidos_v2', JSON.stringify(pedidos));
             imprimirTicket(novo);
             itensAtuais = [];
+            document.getElementById('obs-pedido').value = '';
             renderPreview();
         }
 
         function imprimirTicket(p) {
-            document.getElementById('p-info').innerHTML = `TICKET: #${p.id} | SETOR: ${p.setor}<br>${p.data} ${p.hora}`;
-            document.getElementById('p-itens').innerHTML = p.itens.map(i => `<div>- ${i.nome}: ${i.qtd}${i.un}</div>`).join('');
-            document.getElementById('p-obs').innerText = p.obs || "";
-            window.print();
+            document.getElementById('p-info').innerHTML = `
+                <b>TICKET:</b> #${p.id}<br>
+                <b>SETOR:</b> ${p.setor}<br>
+                <b>DATA:</b> ${p.data} - ${p.hora}
+            `;
+            document.getElementById('p-itens').innerHTML = p.itens.map(i => `
+                <div class="print-item">
+                    <span>${i.nome}</span>
+                    <span>${i.qtd} ${i.un}</span>
+                </div>
+            `).join('');
+            document.getElementById('p-obs').innerHTML = p.obs ? `<b>OBS:</b> ${p.obs}` : "";
+            
+            setTimeout(() => {
+                window.print();
+            }, 500);
         }
 
-        // --- GESTÃO DE FILA COM SEPARAÇÃO ---
         function renderEstoque() {
             const pedidos = JSON.parse(localStorage.getItem('db_pedidos_v2') || '[]');
             document.getElementById('container-pedidos').innerHTML = pedidos.map((p, idx) => {
-                const isSeparando = p.status === 'SEPARANDO';
+                const isSep = p.status === 'SEPARANDO';
                 return `
-                    <div class="pedido-card ${isSeparando ? 'status-separando' : ''}">
-                        <span class="badge-status" style="background:${isSeparando ? 'var(--info)' : 'var(--warning)'}">${p.status}</span>
+                    <div class="pedido-card ${isSep ? 'status-separando' : ''}">
+                        <span class="badge-status" style="background:${isSep ? 'var(--info)' : 'var(--warning)'}">${p.status}</span>
                         <div style="font-weight:900; color:var(--accent);">${p.setor}</div>
                         <small>#${p.id} às ${p.hora}</small>
                         ${p.itens.map(i => `<div class="item-row"><span>${i.nome}</span> <b>${i.qtd}${i.un}</b></div>`).join('')}
-                        
-                        ${!isSeparando ? 
-                            `<button class="btn btn-info" onclick="mudarStatus(${idx}, 'SEPARANDO')">INICIAR SEPARAÇÃO</button>` : 
-                            `<button class="btn btn-submit" onclick="baixarPedido(${idx})">CONCLUIR ENTREGA</button>`
+                        ${!isSep ? 
+                            `<button class="btn btn-info" onclick="mudarStatus(${idx}, 'SEPARANDO')">SEPARAR</button>` : 
+                            `<button class="btn btn-submit" onclick="baixarPedido(${idx})">ENTREGAR</button>`
                         }
                     </div>
                 `;
-            }).join('') || '<p style="text-align:center; opacity:0.3;">Fila vazia.</p>';
+            }).join('') || '<p style="text-align:center; opacity:0.3;">Vazio.</p>';
         }
 
         function mudarStatus(idx, novoStatus) {
@@ -282,8 +260,7 @@
             let pedidos = JSON.parse(localStorage.getItem('db_pedidos_v2'));
             let hist = JSON.parse(localStorage.getItem('db_hist_v2') || '[]');
             let item = pedidos.splice(idx, 1)[0];
-            item.status = 'CONCLUÍDO';
-            item.baixaDataFull = new Date().toLocaleString('pt-BR');
+            item.baixaData = new Date().toLocaleString('pt-BR');
             hist.unshift(item);
             localStorage.setItem('db_pedidos_v2', JSON.stringify(pedidos));
             localStorage.setItem('db_hist_v2', JSON.stringify(hist));
@@ -295,10 +272,11 @@
             document.getElementById('container-historico').innerHTML = hist.map(p => `
                 <div class="pedido-card status-concluido">
                     <div style="font-weight:900; color:var(--success);">${p.setor}</div>
-                    <small>Entrega: ${p.baixaDataFull}</small>
+                    <small>Entregue em: ${p.baixaData}</small>
                     <div class="hist-detalhes">
                         ${p.itens.map(i => `<div class="item-row"><span>• ${i.nome}</span><b>${i.qtd}${i.un}</b></div>`).join('')}
                     </div>
+                    <button class="btn btn-reprint" onclick='imprimirTicket(${JSON.stringify(p)})'>🖨️ REIMPRIMIR</button>
                 </div>
             `).join('') || '<p style="text-align:center; opacity:0.3;">Sem logs.</p>';
         }
@@ -308,7 +286,7 @@
             const s = document.getElementById('new-pass').value;
             const set = document.getElementById('new-setor').value;
             const niv = document.getElementById('new-nivel').value;
-            if(!u || !s || !set) return alert("Campos vazios!");
+            if(!u || !s || !set) return alert("Erro!");
             usuarios[u] = { senha: s, setor: set, nivel: niv };
             localStorage.setItem('db_users_v2', JSON.stringify(usuarios));
             renderUsuarios();
@@ -316,9 +294,9 @@
 
         function renderUsuarios() {
             document.getElementById('lista-usuarios').innerHTML = Object.keys(usuarios).map(k => `
-                <div class="card" style="display:flex; justify-content:space-between; padding:15px;">
+                <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
                     <span><b>${k}</b> (${usuarios[k].setor})</span>
-                    <button onclick="delete usuarios['${k}'];localStorage.setItem('db_users_v2', JSON.stringify(usuarios));renderUsuarios()" style="color:var(--danger); background:none; border:none; cursor:pointer;">X</button>
+                    <button onclick="delete usuarios['${k}'];localStorage.setItem('db_users_v2', JSON.stringify(usuarios));renderUsuarios()" style="color:var(--danger); background:none; border:none;">X</button>
                 </div>
             `).join('');
         }
