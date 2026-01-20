@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FLUXISTOCK - Pro System</title>
+    <style>
+        :root {
+            --primary: #020617;      
+            --accent: #22d3ee;       
+            --accent-glow: rgba(34, 211, 238, 0.4);
+            --text-main: #f8fafc;    
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --danger: #ef4444;
+            --card-bg: #0f172a;      
+            --border-color: #1e293b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body { 
+            background: var(--primary); 
+            color: var(--text-main); 
+            line-height: 1.6;
+            overflow-x: hidden; 
+        }
+
+        .field-group { display: flex; flex-direction: column; margin-bottom: 20px; width: 100%; }
+
+        label { 
+            display: block; font-weight: 800; margin-bottom: 8px; font-size: 0.75rem; 
+            color: var(--accent); text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        input, select, textarea { 
+            width: 100%; padding: 15px; border: 2px solid var(--border-color); border-radius: 12px; 
+            font-size: 1rem; background: #020617; color: white; outline: none; transition: 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+
+        #tela-login { 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            min-height: 100vh; padding: 20px;
+            background: radial-gradient(circle at center, #083344 0%, #020617 100%);
+        }
+
+        .login-logo { width: 200px; margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--accent-glow)); }
+
+        .login-card { 
+            background: var(--card-bg); padding: 35px; border-radius: 24px; 
+            width: 100%; max-width: 380px; border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        #sistema { display: none; }
+        
+        .nav-header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            background: var(--card-bg); padding: 15px 20px; border-bottom: 2px solid var(--accent);
+        }
+        
+        .header-logo-img { height: 45px; margin-right: 10px; }
+        
+        .nav-tabs { 
+            display: flex; background: var(--card-bg); padding: 10px; gap: 8px;
+            border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100;
+        }
+        
+        .tab { 
+            flex: 1; text-align: center; padding: 12px; cursor: pointer; 
+            font-weight: 700; color: #64748b; border-radius: 10px; font-size: 0.7rem; text-transform: uppercase;
+        }
+        .tab.active { background: var(--accent); color: var(--primary); }
+
+        .container { max-width: 500px; margin: 25px auto; padding: 0 15px 100px 15px; }
+        
+        .card { 
+            background: var(--card-bg); padding: 25px; border-radius: 20px; 
+            margin-bottom: 25px; border: 1px solid var(--border-color);
+        }
+
+        .btn { 
+            width: 100%; padding: 16px; border: none; border-radius: 14px; 
+            font-weight: 900; cursor: pointer; text-transform: uppercase; 
+            letter-spacing: 1px; transition: 0.3s; margin-top: 10px;
+        }
+        .btn-add { background: var(--accent); color: var(--primary); }
+        .btn-info { background: var(--info); color: white; }
+        .btn-submit { background: var(--success); color: white; }
+
+        .pedido-card { 
+            background: var(--card-bg); border-radius: 20px; padding: 20px; margin-bottom: 15px; 
+            border: 1px solid var(--border-color); border-left: 6px solid var(--warning);
+            position: relative;
+        }
+        
+        /* Cores de Status na lateral */
+        .status-separando { border-left-color: var(--info) !important; }
+        .status-concluido { border-left-color: var(--success) !important; }
+
+        .badge-status {
+            position: absolute; top: 15px; right: 20px; font-size: 0.6rem;
+            padding: 4px 10px; border-radius: 20px; font-weight: 900; text-transform: uppercase;
+        }
+
+        .item-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        .hist-detalhes { background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px; margin-top: 10px; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #ticket-print, #ticket-print * { visibility: visible; }
+            #ticket-print { display: block !important; position: absolute; left: 0; top: 0; width: 100%; color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ticket-print" style="display:none; padding: 20px;">
+        <h2 style="text-align:center;">FLUXISTOCK</h2>
+        <div id="p-info"></div><hr>
+        <div id="p-itens"></div><hr>
+        <div id="p-obs"></div>
+    </div>
+
+    <div id="tela-login">
+        <img src="stock (1).png" class="login-logo">
+        <div class="login-card">
+            <div class="field-group"><label>Usuário</label><input type="text" id="user" placeholder="Seu login"></div>
+            <div class="field-group"><label>Senha</label><input type="password" id="pass" placeholder="••••"></div>
+            <button class="btn btn-add" onclick="login()">ENTRAR</button>
+        </div>
+    </div>
+
+    <div id="sistema">
+        <nav class="nav-header">
+            <div style="display:flex; align-items:center;">
+                <img src="stock (1).png" class="header-logo-img">
+                <span style="font-weight: 900; font-size: 1.2rem;">FLUXI<span style="color:var(--accent)">STOCK</span></span>
+            </div>
+            <button onclick="location.reload()" style="background:none; border:1px solid var(--danger); color:var(--danger); padding:6px 12px; border-radius:8px; cursor:pointer; font-size: 0.7rem;">SAIR</button>
+        </nav>
+        
+        <div class="nav-tabs" id="menu-tabs"></div>
+
+        <div class="container">
+            <div id="view-solicitante" style="display:none;">
+                <div class="card">
+                    <h3 style="margin-bottom:20px; color:var(--accent);">REQUISIÇÃO</h3>
+                    <div class="field-group"><label>Item</label><input type="text" id="produto"></div>
+                    <div style="display:flex; gap:15px;">
+                        <div style="flex:2;" class="field-group"><label>Qtd</label><input type="number" id="qtd" value="1"></div>
+                        <div style="flex:1;" class="field-group"><label>Unid</label><select id="unidade"><option>UND</option><option>KG</option><option>L</option></select></div>
+                    </div>
+                    <button class="btn btn-add" onclick="addItem()">+ ADICIONAR</button>
+                </div>
+                <div id="preview-lista" style="display:none;">
+                    <div class="card">
+                        <div id="lista-corpo"></div>
+                        <textarea id="obs-pedido" style="margin-top:15px;" placeholder="Obs..."></textarea>
+                        <button class="btn btn-submit" onclick="finalizarPedido()">ENVIAR PEDIDO</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-gestao" style="display:none;"><div id="container-pedidos"></div></div>
+            <div id="view-historico" style="display:none;"><div id="container-historico"></div></div>
+
+            <div id="view-admin" style="display:none;">
+                <div class="card">
+                    <h3 style="color:var(--accent);">NOVO USUÁRIO</h3>
+                    <div class="field-group"><label>Login</label><input type="text" id="new-user"></div>
+                    <div class="field-group"><label>Senha</label><input type="password" id="new-pass"></div>
+                    <div class="field-group"><label>Setor</label><input type="text" id="new-setor"></div>
+                    <div class="field-group"><label>Nível</label><select id="new-nivel"><option value="solicitante">Solicitante</option><option value="gestor">Estoque</option><option value="admin">Admin</option></select></div>
+                    <button class="btn btn-add" onclick="cadastrarUsuario()">CADASTRAR</button>
+                </div>
+                <div id="lista-usuarios"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let usuarios = JSON.parse(localStorage.getItem('db_users_v2')) || { "admin": { senha: "123", setor: "Administração", nivel: "admin" } };
+        let userLogado = null;
+        let itensAtuais = [];
+
+        function login() {
+            const u = document.getElementById('user').value.toLowerCase().trim();
+            const p = document.getElementById('pass').value;
+            if(usuarios[u] && usuarios[u].senha === p) {
+                userLogado = usuarios[u];
+                document.getElementById('tela-login').style.display = 'none';
+                document.getElementById('sistema').style.display = 'block';
+                renderMenu();
+            } else { alert("Erro!"); }
+        }
+
+        function renderMenu() {
+            const menu = document.getElementById('menu-tabs');
+            let tabs = `<div class="tab" id="tab-pedir" onclick="switchTab('solicitante')">Requisitar</div>`;
+            if(userLogado.nivel !== 'solicitante') tabs += `<div class="tab" id="tab-estoque" onclick="switchTab('gestao')">Fila</div>`;
+            tabs += `<div class="tab" id="tab-hist" onclick="switchTab('historico')">Logs</div>`;
+            if(userLogado.nivel === 'admin') tabs += `<div class="tab" id="tab-admin" onclick="switchTab('admin')">Admin</div>`;
+            menu.innerHTML = tabs;
+            switchTab(userLogado.nivel === 'gestor' ? 'gestao' : 'solicitante');
+        }
+
+        function switchTab(view) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.container > div').forEach(d => d.style.display = 'none');
+            document.getElementById('view-' + view).style.display = 'block';
+            if(view === 'gestao') renderEstoque();
+            if(view === 'historico') renderHistorico();
+            if(view === 'admin') renderUsuarios();
+            const tabId = view === 'gestao' ? 'tab-estoque' : view === 'solicitante' ? 'tab-pedir' : view === 'historico' ? 'tab-hist' : 'tab-admin';
+            if(document.getElementById(tabId)) document.getElementById(tabId).classList.add('active');
+        }
+
+        function addItem() {
+            const p = document.getElementById('produto').value;
+            if(!p) return;
+            itensAtuais.push({ nome: p.toUpperCase(), qtd: document.getElementById('qtd').value, un: document.getElementById('unidade').value });
+            document.getElementById('produto').value = '';
+            renderPreview();
+        }
+
+        function renderPreview() {
+            document.getElementById('preview-lista').style.display = itensAtuais.length > 0 ? 'block' : 'none';
+            document.getElementById('lista-corpo').innerHTML = itensAtuais.map(i => `<div class="item-row"><span>${i.nome}</span> <b>${i.qtd}${i.un}</b></div>`).join('');
+        }
+
+        function finalizarPedido() {
+            const pedidos = JSON.parse(localStorage.getItem('db_pedidos_v2') || '[]');
+            const novo = { id: Math.floor(1000 + Math.random()*9000), setor: userLogado.setor, data: new Date().toLocaleDateString('pt-BR'), hora: new Date().toLocaleTimeString('pt-BR'), itens: itensAtuais, obs: document.getElementById('obs-pedido').value, status: 'PENDENTE' };
+            pedidos.unshift(novo);
+            localStorage.setItem('db_pedidos_v2', JSON.stringify(pedidos));
+            imprimirTicket(novo);
+            itensAtuais = [];
+            renderPreview();
+        }
+
+        function imprimirTicket(p) {
+            document.getElementById('p-info').innerHTML = `TICKET: #${p.id} | SETOR: ${p.setor}<br>${p.data} ${p.hora}`;
+            document.getElementById('p-itens').innerHTML = p.itens.map(i => `<div>- ${i.nome}: ${i.qtd}${i.un}</div>`).join('');
+            document.getElementById('p-obs').innerText = p.obs || "";
+            window.print();
+        }
+
+        // --- GESTÃO DE FILA COM SEPARAÇÃO ---
+        function renderEstoque() {
+            const pedidos = JSON.parse(localStorage.getItem('db_pedidos_v2') || '[]');
+            document.getElementById('container-pedidos').innerHTML = pedidos.map((p, idx) => {
+                const isSeparando = p.status === 'SEPARANDO';
+                return `
+                    <div class="pedido-card ${isSeparando ? 'status-separando' : ''}">
+                        <span class="badge-status" style="background:${isSeparando ? 'var(--info)' : 'var(--warning)'}">${p.status}</span>
+                        <div style="font-weight:900; color:var(--accent);">${p.setor}</div>
+                        <small>#${p.id} às ${p.hora}</small>
+                        ${p.itens.map(i => `<div class="item-row"><span>${i.nome}</span> <b>${i.qtd}${i.un}</b></div>`).join('')}
+                        
+                        ${!isSeparando ? 
+                            `<button class="btn btn-info" onclick="mudarStatus(${idx}, 'SEPARANDO')">INICIAR SEPARAÇÃO</button>` : 
+                            `<button class="btn btn-submit" onclick="baixarPedido(${idx})">CONCLUIR ENTREGA</button>`
+                        }
+                    </div>
+                `;
+            }).join('') || '<p style="text-align:center; opacity:0.3;">Fila vazia.</p>';
+        }
+
+        function mudarStatus(idx, novoStatus) {
+            let pedidos = JSON.parse(localStorage.getItem('db_pedidos_v2'));
+            pedidos[idx].status = novoStatus;
+            localStorage.setItem('db_pedidos_v2', JSON.stringify(pedidos));
+            renderEstoque();
+        }
+
+        function baixarPedido(idx) {
+            let pedidos = JSON.parse(localStorage.getItem('db_pedidos_v2'));
+            let hist = JSON.parse(localStorage.getItem('db_hist_v2') || '[]');
+            let item = pedidos.splice(idx, 1)[0];
+            item.status = 'CONCLUÍDO';
+            item.baixaDataFull = new Date().toLocaleString('pt-BR');
+            hist.unshift(item);
+            localStorage.setItem('db_pedidos_v2', JSON.stringify(pedidos));
+            localStorage.setItem('db_hist_v2', JSON.stringify(hist));
+            renderEstoque();
+        }
+
+        function renderHistorico() {
+            const hist = JSON.parse(localStorage.getItem('db_hist_v2') || '[]');
+            document.getElementById('container-historico').innerHTML = hist.map(p => `
+                <div class="pedido-card status-concluido">
+                    <div style="font-weight:900; color:var(--success);">${p.setor}</div>
+                    <small>Entrega: ${p.baixaDataFull}</small>
+                    <div class="hist-detalhes">
+                        ${p.itens.map(i => `<div class="item-row"><span>• ${i.nome}</span><b>${i.qtd}${i.un}</b></div>`).join('')}
+                    </div>
+                </div>
+            `).join('') || '<p style="text-align:center; opacity:0.3;">Sem logs.</p>';
+        }
+
+        function cadastrarUsuario() {
+            const u = document.getElementById('new-user').value.toLowerCase().trim();
+            const s = document.getElementById('new-pass').value;
+            const set = document.getElementById('new-setor').value;
+            const niv = document.getElementById('new-nivel').value;
+            if(!u || !s || !set) return alert("Campos vazios!");
+            usuarios[u] = { senha: s, setor: set, nivel: niv };
+            localStorage.setItem('db_users_v2', JSON.stringify(usuarios));
+            renderUsuarios();
+        }
+
+        function renderUsuarios() {
+            document.getElementById('lista-usuarios').innerHTML = Object.keys(usuarios).map(k => `
+                <div class="card" style="display:flex; justify-content:space-between; padding:15px;">
+                    <span><b>${k}</b> (${usuarios[k].setor})</span>
+                    <button onclick="delete usuarios['${k}'];localStorage.setItem('db_users_v2', JSON.stringify(usuarios));renderUsuarios()" style="color:var(--danger); background:none; border:none; cursor:pointer;">X</button>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
